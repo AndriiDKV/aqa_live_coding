@@ -43,6 +43,16 @@ dependencies {
     testImplementation 'org.junit.jupiter:junit-jupiter'
 }
 
+test {
+    useTestNG() {
+        suites 'src/test/resources/test-suite-api.xml'
+    }
+    testLogging {
+        events "passed", "skipped", "failed"
+        showStandardStreams = true
+    }
+}
+
 spotless {
     java {
         googleJavaFormat()
